@@ -1,0 +1,10 @@
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', () => clients.claim());
+self.addEventListener('push', e => {
+  e.waitUntil(
+    self.registration.showNotification('Feed Me 🐾', {
+      body: e.data ? e.data.text() : '¡Tu mascota te necesita!',
+      icon: 'icon.png'
+    })
+  );
+});
